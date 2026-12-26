@@ -1,8 +1,8 @@
 {
   "app": "UmmahSalah Beta",
-  "version": "2026.12.25-RP276-BETA.1",
-  "restorePoint": "RP-276",
-  "cache": "ummahsalah-beta-shell-rp276-1",
+  "version": "2026.12.26-RP278-BETA.1",
+  "restorePoint": "RP-278",
+  "cache": "ummahsalah-beta-shell-rp278-1",
   "channel": "beta",
-  "timestamp": "2026-12-25"
+  "timestamp": "2026-12-26"
 }

@@ -1,8 +1,8 @@
 {
   "name": "UmmahSalah Beta — Test Build",
   "short_name": "UmmahSalah Beta",
-  "version": "2026.12.25-RP276-BETA.1",
-  "start_url": "./index.html?channel=beta&v=2026.12.25-RP276-BETA.1",
+  "version": "2026.12.26-RP278-BETA.1",
+  "start_url": "./index.html?channel=beta&v=2026.12.26-RP278-BETA.1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#064e3b",

@@ -15,7 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="UmmahSalah Beta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#064e3b" />
-  <meta name="app-version" content="2026.12.25-RP276-BETA.1" />
+  <meta name="app-version" content="2026.12.26-RP278-BETA.1" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./icon-512.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-512.jpg" />
@@ -709,7 +709,31 @@ function betaFetch(input, init) {
       right: auto; bottom: auto; transform: none !important;
       max-width: var(--float-width); transition: opacity .2s;
     }
-    #quranFloatingCtrl[data-floating-placement] { width: max-content; }
+    #quranFloatingCtrl[data-floating-placement] {
+      /* RP278: position and hit testing must not depend on utility CSS. */
+      inset: var(--float-y, 12px) auto auto var(--float-x, 12px);
+      width: max-content; max-width: var(--float-width);
+      translate: none; transform: none !important;
+      transition: opacity .2s !important;
+      pointer-events: none;
+    }
+    #quranFloatingCtrl > div { pointer-events: auto; box-sizing: border-box; }
+    #quranFloatingCtrl #qFloatMove {
+      pointer-events: auto; touch-action: none; user-select: none;
+      -webkit-user-select: none; -webkit-touch-callout: none;
+      min-height: 44px; min-width: 44px;
+    }
+    #quranFloatingCtrl[data-floating-placement] > .rp278-player-surface {
+      display: flex; flex-wrap: wrap; align-items: center;
+      max-width: 100%; width: max-content;
+      gap: .25rem; touch-action: none; cursor: grab;
+      user-select: none; -webkit-user-select: none;
+    }
+    #quranFloatingCtrl .rp278-player-surface > button { cursor: pointer; }
+    #quranFloatingCtrl .rp278-player-surface > button:not(#qFloatScrollTopBtn) {
+      flex: 0 0 auto; min-width: 44px; min-height: 44px;
+    }
+    #quranFloatingCtrl #qFloatScrollTopBtn { flex: 0 1 auto; min-width: 44px; min-height: 44px; }
     #quranFloatingCtrl > div.rp275-position-tools {
       display: flex; justify-content: flex-end; gap: .25rem; align-items: center;
       padding: 0 .25rem; width: fit-content; margin-left: auto;
@@ -724,12 +748,15 @@ function betaFetch(input, init) {
     #rafikiFloatingCtrl[hidden] { display: none !important; }
     #rafikiFloatingCtrl #rafikiFloatOpen { white-space: nowrap; }
     @media (max-width:640px) {
-      #quranFloatingCtrl[data-floating-placement] { width: min(24rem, var(--float-width)); }
+      #quranFloatingCtrl[data-floating-placement] { width: max-content; max-width: var(--float-width); }
+      #quranFloatingCtrl[data-floating-placement] > .rp278-player-surface { width: max-content; max-width: 100%; }
+      #quranFloatingCtrl[data-floating-placement] #qFloatLabel { max-width: clamp(44px, 18vw, 82px); }
+      #quranFloatingCtrl[data-floating-placement] > .rp275-position-tools { width: fit-content; }
     }
 </style>
 </head>
 <body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen transition-colors duration-200">
-<div role="status" id="beta-notice" style="padding:8px 12px;background:#78350f;color:#fff;font:600 13px/1.5 system-ui;text-align:center;">BETA · RP276 — Test build. System and background notifications disabled; Masjidi inactive. Calculated times are estimates. Send feedback to the person who invited you; omit private data.</div>
+<div role="status" id="beta-notice" style="padding:8px 12px;background:#78350f;color:#fff;font:600 13px/1.5 system-ui;text-align:center;">BETA · RP278 — Test build. System and background notifications disabled; Masjidi inactive. Calculated times are estimates. Send feedback to the person who invited you; omit private data.</div>
 
   <!-- Toast Stack -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -749,7 +776,7 @@ function betaFetch(input, init) {
               <span class="hidden sm:inline font-calligraphy text-sm text-amber-700 dark:text-amber-300" dir="rtl">السلام عليكم</span>
             </div>
             <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 truncate" id="header-date-line">Loading local time...</p>
-            <button id="app-version-badge" type="button" class="mt-0.5 inline-flex items-center rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-emerald-800 dark:text-emerald-300" aria-label="Show UmmahSalah version and update information" title="Show current app version">Version 2026.12.25-RP276-BETA.1</button>
+            <button id="app-version-badge" type="button" class="mt-0.5 inline-flex items-center rounded-full border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-emerald-800 dark:text-emerald-300" aria-label="Show UmmahSalah version and update information" title="Show current app version">Version 2026.12.26-RP278-BETA.1</button>
           </div>
         </div>
 
@@ -6133,7 +6160,7 @@ if (dow === 5 && congregationVerified) {
       }
     }
 
-    const APP_VERSION = '2026.12.25-RP276-BETA.1';
+    const APP_VERSION = '2026.12.26-RP278-BETA.1';
     const APP_VERSION_STORAGE_KEY = 'ummahsalah_last_seen_app_version';
 
     function showAppUpdateAnnouncement(version, isUpdate = true) {
@@ -8193,10 +8220,10 @@ ${summary}.`
   <div id="quranFloatingCtrl"
     class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden opacity-0 translate-y-4 transition-all duration-300 pointer-events-none">
     <div class="rp275-position-tools pointer-events-auto rounded-full bg-white/90 dark:bg-stone-900/90 border border-stone-200 dark:border-stone-700">
-      <button id="qFloatMove" type="button" aria-label="Move Quran player (drag or use arrow keys)" title="Move Quran player">&#10021; Move</button>
+      <button id="qFloatMove" type="button" aria-label="Move Quran player (drag or use arrow keys)" title="Drag the entire Quran player">&#10021; Move</button>
       <button id="qFloatReset" type="button" aria-label="Reset Quran player position" title="Reset player position">&#8634;</button>
     </div>
-    <div class="pointer-events-auto flex items-center gap-1.5 px-2.5 sm:gap-2.5 sm:px-3.5 py-2 rounded-full bg-white/85 dark:bg-stone-900/85 backdrop-blur-xl border border-stone-200/80 dark:border-stone-700/80 shadow-xl shadow-black/15">
+    <div id="qFloatSurface" class="rp278-player-surface pointer-events-auto flex items-center gap-1.5 px-2.5 sm:gap-2.5 sm:px-3.5 py-2 rounded-full bg-white/85 dark:bg-stone-900/85 backdrop-blur-xl border border-stone-200/80 dark:border-stone-700/80 shadow-xl shadow-black/15">
       <button type="button" id="qFloatScrollTopBtn" title="Scroll back to Surah controls"
         class="flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors text-left">
         <span class="relative flex h-2 w-2">
@@ -8482,7 +8509,7 @@ ${summary}.`
     try { saved = rp275ReadPositions(betaStorage.getItem(key)); } catch (e) {}
     const save = () => { try { betaStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} };
     const elements = {quran:q,rafiki:r};
-    let frame = 0, drag = null;
+    let frame = 0, drag = null, rafikiHold = null;
     function bounds() {
       const v = window.visualViewport;
       const p = getComputedStyle(probe), n = k => parseFloat(p[k]) || 0;
@@ -8518,7 +8545,7 @@ ${summary}.`
         obstacle={...(p || {x:b.left,y:b.top}),...s};
       }
       r.hidden=!displayR(); if (r.hidden) return;
-      const s=size(r), p=rp275Place(b,s,rp275Desired(saved.rafiki,b,s,'rafiki'),obstacle);
+      const s=size(r), p=rp275Place(b,s,rp275Desired(rafikiHold || saved.rafiki,b,s,'rafiki'),obstacle);
       if (p) set(r,p); else r.hidden=true; // header launcher remains available
     }
     function schedule() { if (!frame) frame=requestAnimationFrame(layout); }
@@ -8529,39 +8556,75 @@ ${summary}.`
       const s=size(el), p=rp275Place(b,s,desired,obstacle);
       if (!p) return false;
       set(el,p);
-      if (commit) { saved[name]=rp275Normalize(p,b,s);save(); }
-      return true;
+      if (commit) {
+        if (name==='quran' && !r.hidden) rafikiHold=rp275Normalize(box(r),b,size(r));
+        if (name==='rafiki') rafikiHold=null;
+        saved[name]=rp275Normalize(p,b,s);save();
+      }
+      return {p,b,s};
     }
     for (const [name,handleId,resetId] of [['quran','qFloatMove','qFloatReset'],['rafiki','rafikiFloatMove','rafikiFloatReset']]) {
       const handle=byId(handleId), reset=byId(resetId), el=elements[name];
-      handle.addEventListener('pointerdown', e => {
+      const begin = e => {
         if (drag || !e.isPrimary || e.button!==0) return;
-        const b=box(el);drag={name,id:e.pointerId,x:e.clientX,y:e.clientY,start:b,moved:false};
-        handle.setPointerCapture(e.pointerId);e.preventDefault();
+        const b=box(el);drag={name,id:e.pointerId,x:e.clientX,y:e.clientY,start:b,moved:false,last:null};
+        // Explicit pointer capture is desirable, but some touch implementations can
+        // reject it; window listeners below still finish the same pointer session.
+        try { handle.setPointerCapture(e.pointerId); } catch (error) {}
+        e.preventDefault();
+      };
+      handle.addEventListener('pointerdown',begin);
+      // Also accept a drag from the playback pill's empty surface. Real
+      // playback/scroll buttons retain their existing click semantics.
+      if (name==='quran') byId('qFloatSurface')?.addEventListener('pointerdown',e=>{
+        if (!e.target?.closest('button')) begin(e);
       });
-      handle.addEventListener('pointermove', e => {
+      const onMove = e => {
         if (!drag || drag.name!==name || drag.id!==e.pointerId) return;
         const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
         if (Math.hypot(dx,dy)>4) drag.moved=true;
-        if (drag.moved) move(name,{x:drag.start.x+dx,y:drag.start.y+dy},false);
-      });
+        if (drag.moved) {
+          const accepted=move(name,{x:drag.start.x+dx,y:drag.start.y+dy},false);
+          if (accepted) drag.last=accepted;
+        }
+      };
+      handle.addEventListener('pointermove',onMove);
+      window.addEventListener('pointermove',onMove);
       const end=(e,commit)=>{
         if (!drag || drag.name!==name || drag.id!==e.pointerId) return;
         const active=drag;drag=null;
-        if (commit && active.moved) { const p=box(el);move(name,p,true); }
-        if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+        if (commit && active.moved && active.last) {
+          // Commit the accepted coordinate, not a possibly stale/animated DOM rect.
+          const {p,b,s}=active.last;
+          // Preserve Rafiki's currently resolved position when the Quran player
+          // moves away from a collision. Do not write a new Rafiki preference.
+          if (name==='quran' && !r.hidden) rafikiHold=rp275Normalize(box(r),bounds(),size(r));
+          if (name==='rafiki') rafikiHold=null;
+          saved[name]=rp275Normalize(p,b,s);save();
+        }
+        try { if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId); } catch (error) {}
         schedule();
       };
       handle.addEventListener('pointerup',e=>end(e,true));
       handle.addEventListener('pointercancel',e=>end(e,false));
       handle.addEventListener('lostpointercapture',e=>end(e,false));
+      window.addEventListener('pointerup',e=>end(e,true));
+      window.addEventListener('pointercancel',e=>end(e,false));
       handle.addEventListener('keydown',e=>{
         const delta={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];
         if (!delta) return;
         e.preventDefault();const p=box(el);
         move(name,{x:p.x+delta[0],y:p.y+delta[1]},true);
       });
-      reset.addEventListener('click',()=>{delete saved[name];save();schedule();});
+      reset.addEventListener('click',()=>{
+        if (drag?.name===name) {
+          const active=drag;drag=null;
+          try { if (handle.hasPointerCapture(active.id)) handle.releasePointerCapture(active.id); } catch (error) {}
+        }
+        if (name==='rafiki') rafikiHold=null;
+        if (name==='quran' && !r.hidden) rafikiHold=rp275Normalize(box(r),bounds(),size(r));
+        delete saved[name];save();schedule();
+      });
     }
     byId('rafikiFloatOpen').addEventListener('click',()=>header.click());
     window.addEventListener('resize',schedule);window.addEventListener('orientationchange',schedule);
