@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = "ummahsalah-beta-shell-rp280-1";
+const CACHE = "ummahsalah-beta-shell-rp282-1";
 const SCOPE = "/Ummatisalah-beta/";
-const VERSION = "2026.12.26-RP280-BETA.1";
+const VERSION = "2026.12.27-RP282-BETA.1";
 const REQUIRED_CORE = ['./', './index.html', './manifest.json', './version.json', './assets/js/mosque-data-layer.js', './assets/js/notification-receipts.js', './assets/data/masjid-al-iman-2026.json'];
 const OPTIONAL_CORE = ['./icon-512.jpg'];
 const scope = new URL(self.registration.scope);
